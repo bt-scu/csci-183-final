@@ -25,9 +25,10 @@ def one_hot_encode(df):
 
 def numerical_scaling(X_train, X_test):
   numeric_cols = [
-    "Pre_Semester_GPA", "Weekly_GenAI_Hours", "Traditional_Study_Hours",
-    "Tool_Diversity", "Year_of_Study", "Prompt_Engineering_Skill",
-  ]
+      "Pre_Semester_GPA", "Weekly_GenAI_Hours", "Traditional_Study_Hours",
+      "Tool_Diversity", "Year_of_Study", "Prompt_Engineering_Skill",
+      "Perceived_AI_Dependency", "Anxiety_Level_During_Exams",
+    ]
   scaler = StandardScaler()
   
   X_train = X_train.copy()
@@ -43,8 +44,9 @@ def preprocess_data():
     "Pre_Semester_GPA", "Weekly_GenAI_Hours", "Primary_Use_Case",
     "Prompt_Engineering_Skill", "Tool_Diversity", "Paid_Subscription",
     "Traditional_Study_Hours", "Major_Category", "Year_of_Study",
-    "Institutional_Policy",
-  ]
+    "Institutional_Policy", "Perceived_AI_Dependency",
+    "Anxiety_Level_During_Exams",
+]
   target="Post_Semester_GPA"
   
   
