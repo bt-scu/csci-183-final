@@ -7,6 +7,12 @@ project_root = os.path.abspath(
   os.path.join(os.path.dirname(__file__), "..")
 )
 
+def load_raw_data(usecols=None):
+  return pd.read_csv(
+    os.path.join(project_root, "data", "ai_student_impact_dataset.csv"),
+    usecols=usecols,
+  )
+
 def ordinal_encode(df):
   df = df.copy()
   ordinal_cols = ["Year_of_Study", "Prompt_Engineering_Skill"]
@@ -48,11 +54,8 @@ def preprocess_data():
 ]
   target="Post_Semester_GPA"
   
-  
   #EXTRACT  
-  df = pd.read_csv(os.path.join(project_root, "data", "ai_student_impact_dataset.csv"), usecols=features+[target])
-  
-  
+  df = load_raw_data(usecols=features+[target])
   #NO NEED TO CLEAN DATASET
   
   #ENCODE
