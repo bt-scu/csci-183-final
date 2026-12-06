@@ -25,7 +25,7 @@ def ordinal_encode(df):
 
 def one_hot_encode(df):
   categorical_features = ["Major_Category", "Primary_Use_Case", "Institutional_Policy", "Paid_Subscription"]
-  df_encoded = pd.get_dummies(df,columns=categorical_features, dtype=float)
+  df_encoded = pd.get_dummies(df,columns=categorical_features, dtype=float, drop_first=True)
   return df_encoded
 
 
